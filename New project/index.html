@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proyecto Final | Taller Final JS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="topbar" aria-label="Navegacion principal">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <img src="assets/klan-logo.jpg" alt="Logo del proyecto" />
+          <span>Proyecto Final</span>
+        </a>
+        <div class="nav-links">
+          <a href="#explorador">Explorador</a>
+          <a href="#favoritos">Favoritos</a>
+          <a href="#api">API usada</a>
+        </div>
+        <button class="theme-toggle" type="button" id="btnTema" aria-label="Cambiar tema">
+          <span id="themeIcon">☾</span>
+        </button>
+      </nav>
+
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow">Proyecto final del curso de JavaScript</p>
+          <h1>Proyecto Final</h1>
+          <p>
+            Consulta una API publica, revisa personajes por pagina, filtra por nombre y guarda tus
+            favoritos en el navegador.
+          </p>
+          <a class="primary-action" href="#explorador">Cargar personajes</a>
+        </div>
+        <div class="hero-card" aria-label="Resumen del proyecto">
+          <span>API publica sin clave</span>
+          <strong>rickandmortyapi.com</strong>
+          <p>Fetch, async/await, DOM dinamico, manejo de errores y reto extra.</p>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="explorer" id="explorador" aria-labelledby="explorerTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Consumo de API</p>
+            <h2 id="explorerTitle">Personajes</h2>
+          </div>
+          <button class="secondary-action" type="button" id="btnCargar">Cargar datos</button>
+        </div>
+
+        <form class="search-panel" id="formBusqueda" aria-label="Buscar personajes">
+          <label for="busqueda">Buscar por nombre</label>
+          <div class="search-row">
+            <input
+              type="search"
+              id="busqueda"
+              name="busqueda"
+              placeholder="Ejemplo: Rick, Morty, Summer"
+              autocomplete="off"
+            />
+            <button type="submit">Buscar</button>
+          </div>
+        </form>
+
+        <div class="status" id="estado" role="status" aria-live="polite">
+          Presiona "Cargar datos" para consultar la API.
+        </div>
+
+        <div class="results-grid" id="resultados"></div>
+
+        <div class="pagination" aria-label="Paginacion de resultados">
+          <button type="button" id="btnAnterior">Anterior</button>
+          <span id="paginaActual">Pagina 1</span>
+          <button type="button" id="btnSiguiente">Siguiente</button>
+        </div>
+      </section>
+
+      <section class="favorites" id="favoritos" aria-labelledby="favoritesTitle">
+        <div>
+          <p class="eyebrow">Reto final</p>
+          <h2 id="favoritesTitle">Favoritos guardados</h2>
+          <p>
+            Esta seccion usa localStorage para conservar tu seleccion aunque cierres la pagina.
+          </p>
+        </div>
+        <div class="favorites-list" id="listaFavoritos"></div>
+      </section>
+
+      <section class="api-info" id="api" aria-labelledby="apiTitle">
+        <p class="eyebrow">Datos del proyecto</p>
+        <h2 id="apiTitle">API elegida</h2>
+        <div class="info-grid">
+          <article>
+            <span>Nombre</span>
+            <strong>Rick and Morty API</strong>
+          </article>
+          <article>
+            <span>Endpoint</span>
+            <strong>https://rickandmortyapi.com/api/character</strong>
+          </article>
+          <article>
+            <span>Datos mostrados</span>
+            <strong>Nombre, especie, estado, origen, ubicacion e imagen</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="detail-modal" id="modalDetalle">
+      <button class="close-modal" type="button" id="btnCerrarDetalle" aria-label="Cerrar detalle">
+        x
+      </button>
+      <div id="contenidoDetalle"></div>
+    </dialog>
+
+    <footer class="site-footer">
+      <p>Hecho por Salome - 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
